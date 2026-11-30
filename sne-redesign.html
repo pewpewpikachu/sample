@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redesign concept: Stay N Explore</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a3d;--teal:#2b2263;--marigold:#ffb547;--rose:#c4306b;--mist:#fff3ee;--white:#fff;--line:#eadfea;--wrap:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 1.0625rem/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.5vw,4.1rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,3.6vw,2.6rem);margin-bottom:1rem}
+h3{font-size:1.25rem}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.concept{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;padding:.45rem 1rem}
+.btn{display:inline-block;background:var(--marigold);color:var(--ink);border:0;border-radius:999px;padding:.8rem 1.5rem;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffc66e}
+
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+.brand{font:700 1.35rem "Bricolage Grotesque",sans-serif;color:var(--teal);text-decoration:none;white-space:nowrap}
+nav ul{display:flex;align-items:center;gap:1.6rem;list-style:none}
+nav a{text-decoration:none;font-weight:500}
+nav a:not(.btn):hover{color:var(--rose)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem;font:600 1rem Figtree,sans-serif;color:var(--ink)}
+
+.hero{background:var(--teal);color:#fff;padding-block:clamp(2.5rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.hero p.lead{margin:1.25rem 0 2rem;font-size:1.15rem;max-width:34rem;color:#f3e9ff}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.tabs button{background:transparent;color:#fff;border:1px solid #b9a6e0;border-radius:999px;padding:.5rem 1rem;font:500 .95rem Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--teal);border-color:#fff}
+.service{min-height:6.5rem;margin-bottom:1rem}
+.service a{color:var(--marigold);font-weight:600}
+/* arch frame: the one decorative shape on the page */
+.arch{aspect-ratio:4/5;max-height:600px;width:100%;max-width:480px;justify-self:end;border-radius:999px 999px 18px 18px;overflow:hidden;background:#7a3b86;outline:2px solid var(--marigold);outline-offset:10px}
+.arch img{width:100%;height:100%;object-fit:cover}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.checks{list-style:none;border-top:1px solid var(--line)}
+.checks li{padding:.95rem 0;border-bottom:1px solid var(--line);font-weight:600}
+.checks li::before{content:"✓";color:var(--rose);margin-right:.8rem}
+
+.tinted{background:var(--mist)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;margin:1.5rem 0 3rem;list-style:none}
+.cards:last-child{margin-bottom:0}
+.cards a{display:flex;align-items:flex-end;height:100%;min-height:104px;padding:1rem;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;font:600 1.05rem/1.3 "Bricolage Grotesque",sans-serif}
+.cards a:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem 3rem;margin-top:2rem}
+.values p{border-left:4px solid var(--marigold);padding-left:1.1rem}
+.vision{background:var(--rose);color:#fff;text-align:center}
+.vision h2{max-width:30ch;margin:0 auto}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.quotes div{border:2px dashed #c9b5d6;border-radius:12px;padding:1.5rem;color:#5b5378}
+
+.contact{background:var(--teal);color:#fff}
+form{background:#fff;color:var(--ink);padding:clamp(1.25rem,4vw,2rem);border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input,select,textarea{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid #b8aeca;border-radius:8px;background:#fff;color:var(--ink)}
+.full{grid-column:1/-1}
+.note{font-size:.9rem;color:#5b5378}
+address{font-style:normal;margin-top:1.5rem}
+address p{margin-bottom:.8rem}
+
+footer{background:var(--ink);color:#ddd8f0;padding-block:3rem;font-size:.97rem}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+.foot ul{list-style:none}
+.foot li{margin-top:.4rem}
+.foot h3{color:#fff;margin-bottom:.5rem}
+
+@media (max-width:980px){
+  #menu{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:1rem 1.25rem 1.5rem;max-height:calc(100vh - 110px);overflow:auto}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:flex-start;gap:1rem}
+  .hero-grid,.split{grid-template-columns:1fr}
+  .arch{justify-self:center;max-width:380px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .values,.foot,form{grid-template-columns:1fr}
+  .service{min-height:8rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* sunset sky */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,#1d1a4d,#4b2273,#a52d6e,#3a2070);background-size:300% 300%;animation:sky 16s ease-in-out infinite alternate}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 11s ease-in-out infinite alternate}
+.hero::before{width:420px;height:420px;background:#ff7a59;right:-90px;bottom:-140px}
+.hero::after{width:300px;height:300px;background:#1fb6b0;left:-120px;top:-100px;animation-delay:-5s}
+@keyframes sky{to{background-position:100% 100%}}
+@keyframes drift{to{transform:translate(60px,-50px) scale(1.15)}}
+.hero-grid>div:first-child>*{animation:rise .8s both}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.12s}
+.hero-grid>div:first-child>:nth-child(3){animation-delay:.24s}
+.hero-grid>div:first-child>:nth-child(4){animation-delay:.36s}
+.hero-grid>div:first-child>:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.arch{background:linear-gradient(#ffb547,#ff6f61 50%,#7a3b86);animation:open 1.2s .2s both cubic-bezier(.2,.7,.2,1)}
+@keyframes open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(-20px)}}
+.arch img{animation:zoom 14s ease-in-out infinite alternate;transition:opacity .35s}
+.arch img.fade{opacity:0}
+@keyframes zoom{to{transform:scale(1.12)}}
+.btn{background:linear-gradient(100deg,#ffb547,#ff8a65);transition:transform .2s,box-shadow .2s}
+.btn:hover{background:#ffc66e;transform:translateY(-3px);box-shadow:0 10px 22px #ff6f6155}
+/* moving strip of places */
+.strip{overflow:hidden;background:var(--marigold);color:var(--ink);padding:.8rem 0;font:700 1.15rem "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.strip div{display:flex;width:max-content;animation:slide 28s linear infinite}
+.strip span{padding-right:3rem}
+.strip:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* tour tiles */
+.cards a{color:#fff;border:0;transition:transform .25s,box-shadow .25s;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.cards a:hover{background:linear-gradient(145deg,var(--c1),var(--c2));transform:translateY(-8px);box-shadow:0 14px 24px #2b226340}
+.cards li:nth-child(5n+1){--c1:#0b7a75;--c2:#14506b}
+.cards li:nth-child(5n+2){--c1:#b8452f;--c2:#8c2f45}
+.cards li:nth-child(5n+3){--c1:#6a3fa0;--c2:#3b2a78}
+.cards li:nth-child(5n+4){--c1:#b52c68;--c2:#76266f}
+.cards li:nth-child(5n){--c1:#2f5fb3;--c2:#2b2a72}
+.vision{background:linear-gradient(110deg,#c4306b,#6a2c85,#c4306b);background-size:200% 100%;animation:sky 9s ease-in-out infinite alternate}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept">Unofficial redesign concept. The official site is <a href="https://sne.travel/">sne.travel</a></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Stay N Explore</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#tours">Tours</a></li>
+        <li><a href="https://sne.travel/corporate-travels/">Corporate</a></li>
+        <li><a href="https://sne.travel/mice/">MICE</a></li>
+        <li><a href="https://staynexplore.in/">Wedding</a></li>
+        <li><a href="https://sne.travel/gallery/">Gallery</a></li>
+        <li><a class="btn" href="#contact">Plan my trip</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Your trip or event, planned from start to finish</h1>
+        <p class="lead">Holidays across India, business travel, conferences and weddings, with one person looking after all of it.</p>
+        <div class="tabs" role="group" aria-label="Choose a service">
+          <button aria-pressed="true" data-i="0">Holidays</button>
+          <button aria-pressed="false" data-i="1">Conferences</button>
+          <button aria-pressed="false" data-i="2">Corporate</button>
+          <button aria-pressed="false" data-i="3">Weddings</button>
+        </div>
+        <div class="service" aria-live="polite">
+          <p id="s-text">Affordable and luxury holiday packages across India.</p>
+          <a id="s-link" href="https://sne.travel/travel-packages/">See travel packages</a>
+        </div>
+        <a class="btn" href="#contact">Send an enquiry</a>
+      </div>
+      <div class="arch">
+        <img id="s-img" alt="Holidays" src="https://images.pexels.com/photos/4423905/pexels-photo-4423905.jpeg?auto=compress&cs=tinysrgb&w=900">
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true"><div><span>Kerala</span><span>Rajasthan</span><span>Himachal</span><span>Goa</span><span>Ladakh</span><span>Varanasi</span><span>Sikkim</span><span>Ooty</span><span>Kerala</span><span>Rajasthan</span><span>Himachal</span><span>Goa</span><span>Ladakh</span><span>Varanasi</span><span>Sikkim</span><span>Ooty</span><span>Kerala</span><span>Rajasthan</span><span>Himachal</span><span>Goa</span><span>Ladakh</span><span>Varanasi</span><span>Sikkim</span><span>Ooty</span><span>Kerala</span><span>Rajasthan</span><span>Himachal</span><span>Goa</span><span>Ladakh</span><span>Varanasi</span><span>Sikkim</span><span>Ooty</span></div></div>
+
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <h2>Be a guest at your own event</h2>
+        <p>Planning can take so much time, effort and money that you miss the moment itself. Our travel, corporate, conference and wedding teams handle the details, so you can enjoy what you imagined.</p>
+      </div>
+      <ul class="checks">
+        <li>One point of contact for all your needs</li>
+        <li>Assistance 24 hours a day, 7 days a week</li>
+        <li>Value for money</li>
+        <li>A wide range of options</li>
+        <li>Flexible plans</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tours" class="tinted">
+    <div class="wrap">
+      <h2>Tours by experience</h2>
+      <ul class="cards" id="exp"></ul>
+      <h2>Tours by region</h2>
+      <ul class="cards" id="reg"></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What we hold ourselves to</h2>
+      <div class="values">
+        <p><strong>Warmth.</strong> Everyone should feel they belong and feel celebrated.</p>
+        <p><strong>Courage.</strong> We question the usual way and look for better ones.</p>
+        <p><strong>Respect.</strong> We plan with care and deal openly with people.</p>
+        <p><strong>Accountability.</strong> We give our best and answer for the results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision">
+    <div class="wrap"><h2>Our vision is for people to experience the most amazing hospitality in the world.</h2></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>From our travellers</h2>
+      <div class="quotes">
+        <div>Space for a verified client review, with name and trip.</div>
+        <div>Space for a verified client review, with name and trip.</div>
+        <div>Space for a verified client review, with name and trip.</div>
+      </div>
+      <p style="margin-top:1.5rem"><a href="https://sne.travel/certificates/">View our certificates</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap split">
+      <div>
+        <h2>Tell us what you're planning</h2>
+        <p>Share a few details and our team can take it from there.</p>
+        <address>
+          <p>Phone: <a href="tel:+919999281150">+91 99992 81150</a></p>
+          <p>Email: <a href="mailto:info@sne.travel">info@sne.travel</a></p>
+          <p>Corporate office: 23/663, Second Floor, Madangir, South Delhi, Delhi 110062</p>
+        </address>
+      </div>
+      <form id="form">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label class="full">I'm interested in
+          <select name="service"><option>Holiday package</option><option>Corporate travel</option><option>Conference or event</option><option>Wedding</option></select>
+        </label>
+        <label class="full">Details<textarea name="details" rows="4" placeholder="Destination, dates, number of people"></textarea></label>
+        <button class="btn full" type="submit">Open email draft</button>
+        <p class="note full">This opens your email app with the message filled in. Nothing is sent until you send it.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><h3>Stay N Explore Pvt. Ltd.</h3><p>Travel, MICE and events, with tailor-made holidays and event management across India.</p></div>
+    <div><h3>Company</h3><ul>
+      <li><a href="https://sne.travel/about-us/">About us</a></li>
+      <li><a href="https://sne.travel/contact-us/">Contact us</a></li>
+      <li><a href="https://sne.travel/terms-conditions/">Terms and conditions</a></li>
+      <li><a href="https://sne.travel/privacy-policy/">Privacy policy</a></li>
+    </ul></div>
+    <div><h3>Follow</h3><ul>
+      <li><a href="https://www.facebook.com/SNE.TRAVEL/">Facebook</a></li>
+      <li><a href="https://instagram.com/staynexplore_travel">Instagram</a></li>
+      <li><a href="http://sne.travel/wp-content/uploads/SNE-Brochure.pdf">Download brochure</a></li>
+    </ul></div>
+  </div>
+</footer>
+
+<script>
+const base='https://sne.travel/';
+function fill(id,dir,items){
+  document.getElementById(id).innerHTML=items.map(([name,slug])=>`<li><a href="${base}${dir}/${slug}-tours/">${name}</a></li>`).join('');
+}
+fill('exp','experience',[['Yoga and Ayurveda','yoga-and-ayurveda'],['Wildlife','wildlife'],['Spiritual','spiritual'],['Hills','hills'],['Honeymoon','honeymoon'],['Culture and heritage','culture-and-heritage'],['Beach','beach'],['Family vacation','family-vacation'],['Adventure','adventure'],['Tailor-made','tailor-made']]);
+fill('reg','destination',[['North India','north-india'],['South India','south-india'],['East India','east-india'],['West India','west-india'],['Central India','central-india']]);
+
+const U='https://images.unsplash.com/photo-', Q='?auto=format&fit=crop&w=900&q=80';
+const services=[
+ ['Holidays','Affordable and luxury holiday packages across India.','See travel packages',base+'travel-packages/','https://images.pexels.com/photos/4423905/pexels-photo-4423905.jpeg?auto=compress&cs=tinysrgb&w=900'],
+ ['Conferences','Conferences and events organised to be memorable.','See event services',base+'mice/',U+'1551818255-e6e10975bc17'+Q],
+ ['Corporate','All-in-one travel management for small and medium businesses.','See corporate travel',base+'corporate-travels/',U+'1590307444030-a1059cd3257c'+Q],
+ ['Weddings','Destination wedding packages, arranged around you.','See wedding services','https://staynexplore.in/',U+'1517504544462-e6b28c1abb8e'+Q]
+];
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  const [name,text,label,url,img]=services[b.dataset.i];
+  tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.getElementById('s-text').textContent=text;
+  const a=document.getElementById('s-link');a.textContent=label;a.href=url;
+  const i=document.getElementById('s-img');i.classList.add('fade');
+  setTimeout(()=>{i.src=img;i.alt=name;i.classList.remove('fade')},350);
+}));
+
+const menu=document.getElementById('menu'), nav=document.getElementById('nav');
+function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu';}
+menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  const body=`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nService: ${d.get('service')}\nDetails: ${d.get('details')}`;
+  location.href=`mailto:info@sne.travel?subject=${encodeURIComponent('Enquiry: '+d.get('service'))}&body=${encodeURIComponent(body)}`;
+});
+
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll('section .wrap > *').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+</script>
+</body>
+</html>
